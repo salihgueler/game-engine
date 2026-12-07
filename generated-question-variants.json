@@ -1,0 +1,3161 @@
+{
+  "metadata": {
+    "status": "review_only_not_imported",
+    "generated_by": "Kiro",
+    "generated_date": "2026-07-05",
+    "purpose": "Create reviewable Python, TypeScript, and Java variants for existing checked-in coding questions without modifying the database.",
+    "target_languages": [
+      "python",
+      "typescript",
+      "java"
+    ],
+    "source_files": [
+      "generate_coding_questions.py",
+      "generate_new_questions.py"
+    ],
+    "source_counts": {
+      "generate_coding_questions.py:python_questions": 10,
+      "generate_coding_questions.py:typescript_questions": 10,
+      "generate_coding_questions.py:java_questions": 10,
+      "generate_new_questions.py:python_questions": 7,
+      "generate_new_questions.py:typescript_questions": 7,
+      "generate_new_questions.py:java_questions": 6
+    },
+    "question_count": 50,
+    "important_notes": [
+      "This file is not imported into the database.",
+      "The current /api/questions/import route must persist code_variants before this can be used as an import source.",
+      "Each generated question keeps one logical challenge with three code_variants.",
+      "Java variants use JSON input strings and may need parsing-oriented starter code for complex nested inputs.",
+      "The CSV question file was inspected as a format reference but not included because it does not carry difficulty or hint metadata."
+    ]
+  },
+  "questions": [
+    {
+      "artifact_question_number": 1,
+      "source": {
+        "file": "generate_coding_questions.py",
+        "list": "python_questions",
+        "index": 1,
+        "language": "python"
+      },
+      "category": "Coding",
+      "difficulty": "Easy",
+      "description": "Solve this coding challenge in the selected language. Given 3 variables, write code so that `result` equals the sum of the 3 numbers. Input: - a: First number - b: Second number - c: Third number For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Given 3 variables, write code so that `result` equals the sum of the 3 numbers. Input: - a: First number - b: Second number - c: Third number",
+      "correct_answer": "",
+      "reference_solution": {
+        "python": "result = a + b + c"
+      },
+      "hint": "A one-liner with the right arithmetic operator should do it.",
+      "existing_languages": [
+        "python"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "typescript",
+        "java"
+      ],
+      "review_notes": [
+        "Java variant uses the same data as a JSON input string; complex nested inputs may need starter parsing helpers before import."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'a': 13, 'b': 17, 'c': 10}",
+          "code_sample_output": "40",
+          "code_hidden_input": "{'a': 20, 'b': 30, 'c': 15}",
+          "code_hidden_output": "65"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"a\":13,\"b\":17,\"c\":10}",
+          "code_sample_output": "40",
+          "code_hidden_input": "{\"a\":20,\"b\":30,\"c\":15}",
+          "code_hidden_output": "65"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"a\":13,\"b\":17,\"c\":10}",
+          "code_sample_output": "40",
+          "code_hidden_input": "{\"a\":20,\"b\":30,\"c\":15}",
+          "code_hidden_output": "65"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 2,
+      "source": {
+        "file": "generate_coding_questions.py",
+        "list": "python_questions",
+        "index": 2,
+        "language": "python"
+      },
+      "category": "Coding",
+      "difficulty": "Easy",
+      "description": "Solve this coding challenge in the selected language. You have a list of numbers. Set `result` to the largest value in the list. Input: - nums: A list of numbers For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "You have a list of numbers. Set `result` to the largest value in the list. Input: - nums: A list of numbers",
+      "correct_answer": "",
+      "reference_solution": {
+        "python": "result = max(nums)"
+      },
+      "hint": "Python has a built-in function that returns the maximum value.",
+      "existing_languages": [
+        "python"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "typescript",
+        "java"
+      ],
+      "review_notes": [
+        "Java variant uses the same data as a JSON input string; complex nested inputs may need starter parsing helpers before import."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'nums': [3, 7, 2, 9, 1]}",
+          "code_sample_output": "9",
+          "code_hidden_input": "{'nums': [100, 50, 200, 75]}",
+          "code_hidden_output": "200"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"nums\":[3,7,2,9,1]}",
+          "code_sample_output": "9",
+          "code_hidden_input": "{\"nums\":[100,50,200,75]}",
+          "code_hidden_output": "200"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"nums\":[3,7,2,9,1]}",
+          "code_sample_output": "9",
+          "code_hidden_input": "{\"nums\":[100,50,200,75]}",
+          "code_hidden_output": "200"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 3,
+      "source": {
+        "file": "generate_coding_questions.py",
+        "list": "python_questions",
+        "index": 3,
+        "language": "python"
+      },
+      "category": "Coding",
+      "difficulty": "Easy",
+      "description": "Solve this coding challenge in the selected language. Given sets s1 and s2, set `result` to the elements that are in s1 but NOT in s2. Input: - s1: First set - s2: Second set For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Given sets s1 and s2, set `result` to the elements that are in s1 but NOT in s2. Input: - s1: First set - s2: Second set",
+      "correct_answer": "",
+      "reference_solution": {
+        "python": "result = s1 - s2"
+      },
+      "hint": "Python sets support the minus operator for set difference.",
+      "existing_languages": [
+        "python"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "typescript",
+        "java"
+      ],
+      "review_notes": [
+        "Java variant uses the same data as a JSON input string; complex nested inputs may need starter parsing helpers before import.",
+        "code_hidden_output: Python set output converted to sorted JSON array for TypeScript/Java variants.",
+        "code_sample_output: Python set output converted to sorted JSON array for TypeScript/Java variants."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'s1': {5, 6, 7, 8, 9}, 's2': {8, 9}}",
+          "code_sample_output": "{5, 6, 7}",
+          "code_hidden_input": "{'s1': {40, 10, 20, 30}, 's2': {40, 50, 30}}",
+          "code_hidden_output": "{10, 20}"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"s1\":[5,6,7,8,9],\"s2\":[8,9]}",
+          "code_sample_output": "[5,6,7]",
+          "code_hidden_input": "{\"s1\":[10,20,30,40],\"s2\":[30,40,50]}",
+          "code_hidden_output": "[10,20]"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"s1\":[5,6,7,8,9],\"s2\":[8,9]}",
+          "code_sample_output": "[5,6,7]",
+          "code_hidden_input": "{\"s1\":[10,20,30,40],\"s2\":[30,40,50]}",
+          "code_hidden_output": "[10,20]"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 4,
+      "source": {
+        "file": "generate_coding_questions.py",
+        "list": "python_questions",
+        "index": 4,
+        "language": "python"
+      },
+      "category": "Coding",
+      "difficulty": "Easy",
+      "description": "Solve this coding challenge in the selected language. A temperature is given in Celsius. Convert it to Fahrenheit and store in `result`. Input: - c: Temperature in Celsius For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "A temperature is given in Celsius. Convert it to Fahrenheit and store in `result`. Input: - c: Temperature in Celsius",
+      "correct_answer": "",
+      "reference_solution": {
+        "python": "result = c * 9 / 5 + 32"
+      },
+      "hint": "The formula is F = C * 9/5 + 32.",
+      "existing_languages": [
+        "python"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "typescript",
+        "java"
+      ],
+      "review_notes": [
+        "Java variant uses the same data as a JSON input string; complex nested inputs may need starter parsing helpers before import."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'c': 0}",
+          "code_sample_output": "32.0",
+          "code_hidden_input": "{'c': 100}",
+          "code_hidden_output": "212.0"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"c\":0}",
+          "code_sample_output": "32.0",
+          "code_hidden_input": "{\"c\":100}",
+          "code_hidden_output": "212.0"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"c\":0}",
+          "code_sample_output": "32.0",
+          "code_hidden_input": "{\"c\":100}",
+          "code_hidden_output": "212.0"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 5,
+      "source": {
+        "file": "generate_coding_questions.py",
+        "list": "python_questions",
+        "index": 5,
+        "language": "python"
+      },
+      "category": "Coding",
+      "difficulty": "Moderate",
+      "description": "Solve this coding challenge in the selected language. Given an array of tuples, sort them by the second value of each tuple and store in `result`. Input: - a1: An array of tuples For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Given an array of tuples, sort them by the second value of each tuple and store in `result`. Input: - a1: An array of tuples",
+      "correct_answer": "",
+      "reference_solution": {
+        "python": "result = sorted(a1, key=lambda x: x[1])"
+      },
+      "hint": "The sorted() function accepts a key parameter. Use a lambda to pick the second element.",
+      "existing_languages": [
+        "python"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "typescript",
+        "java"
+      ],
+      "review_notes": [
+        "Java variant uses the same data as a JSON input string; complex nested inputs may need starter parsing helpers before import.",
+        "code_hidden_output: array/list output should be JSON-stringified in TypeScript and returned as JSON text in Java.",
+        "code_sample_output: array/list output should be JSON-stringified in TypeScript and returned as JSON text in Java."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'a1': [(5, 10), (2, 5), (9, 7)]}",
+          "code_sample_output": "[(2, 5), (9, 7), (5, 10)]",
+          "code_hidden_input": "{'a1': [(1, 2), (3, 3), (1, 1)]}",
+          "code_hidden_output": "[(1, 1), (1, 2), (3, 3)]"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"a1\":[[5,10],[2,5],[9,7]]}",
+          "code_sample_output": "[[2,5],[9,7],[5,10]]",
+          "code_hidden_input": "{\"a1\":[[1,2],[3,3],[1,1]]}",
+          "code_hidden_output": "[[1,1],[1,2],[3,3]]"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"a1\":[[5,10],[2,5],[9,7]]}",
+          "code_sample_output": "[[2,5],[9,7],[5,10]]",
+          "code_hidden_input": "{\"a1\":[[1,2],[3,3],[1,1]]}",
+          "code_hidden_output": "[[1,1],[1,2],[3,3]]"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 6,
+      "source": {
+        "file": "generate_coding_questions.py",
+        "list": "python_questions",
+        "index": 6,
+        "language": "python"
+      },
+      "category": "Coding",
+      "difficulty": "Moderate",
+      "description": "Solve this coding challenge in the selected language. Parse an AWS CloudFront URL to extract its components. Set `result` to a dictionary with keys: distribution_id (the part after https:// and before .cloudfront.net), resource_path (everything after .cloudfront.net), and resource_type (the file extension without the dot). Input: - url: A CloudFront URL For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Parse an AWS CloudFront URL to extract its components. Set `result` to a dictionary with keys: distribution_id (the part after https:// and before .cloudfront.net), resource_path (everything after .cloudfront.net), and resource_type (the file extension without the dot). Input: - url: A CloudFront URL",
+      "correct_answer": "",
+      "reference_solution": {
+        "python": "parts = url.replace('https://', '').split('.cloudfront.net')\nresult = {'distribution_id': parts[0], 'resource_path': parts[1], 'resource_type': parts[1].rsplit('.', 1)[1]}"
+      },
+      "hint": "Split the URL around .cloudfront.net and use string methods to extract the parts.",
+      "existing_languages": [
+        "python"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "typescript",
+        "java"
+      ],
+      "review_notes": [
+        "Java variant uses the same data as a JSON input string; complex nested inputs may need starter parsing helpers before import.",
+        "code_hidden_output: object output should be JSON-stringified in TypeScript and returned as JSON text in Java.",
+        "code_sample_output: object output should be JSON-stringified in TypeScript and returned as JSON text in Java."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'url': 'https://d2cxyz987.cloudfront.net/index.html'}",
+          "code_sample_output": "{'distribution_id': 'd2cxyz987', 'resource_path': '/index.html', 'resource_type': 'html'}",
+          "code_hidden_input": "{'url': 'https://d111111abcdef8.cloudfront.net/images/product/main.jpg'}",
+          "code_hidden_output": "{'distribution_id': 'd111111abcdef8', 'resource_path': '/images/product/main.jpg', 'resource_type': 'jpg'}"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"url\":\"https://d2cxyz987.cloudfront.net/index.html\"}",
+          "code_sample_output": "{\"distribution_id\":\"d2cxyz987\",\"resource_path\":\"/index.html\",\"resource_type\":\"html\"}",
+          "code_hidden_input": "{\"url\":\"https://d111111abcdef8.cloudfront.net/images/product/main.jpg\"}",
+          "code_hidden_output": "{\"distribution_id\":\"d111111abcdef8\",\"resource_path\":\"/images/product/main.jpg\",\"resource_type\":\"jpg\"}"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"url\":\"https://d2cxyz987.cloudfront.net/index.html\"}",
+          "code_sample_output": "{\"distribution_id\":\"d2cxyz987\",\"resource_path\":\"/index.html\",\"resource_type\":\"html\"}",
+          "code_hidden_input": "{\"url\":\"https://d111111abcdef8.cloudfront.net/images/product/main.jpg\"}",
+          "code_hidden_output": "{\"distribution_id\":\"d111111abcdef8\",\"resource_path\":\"/images/product/main.jpg\",\"resource_type\":\"jpg\"}"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 7,
+      "source": {
+        "file": "generate_coding_questions.py",
+        "list": "python_questions",
+        "index": 7,
+        "language": "python"
+      },
+      "category": "Coding",
+      "difficulty": "Moderate",
+      "description": "Solve this coding challenge in the selected language. You have a nested list (a list of lists). Flatten it into a single list and store in `result`. Input: - matrix: A list of lists For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "You have a nested list (a list of lists). Flatten it into a single list and store in `result`. Input: - matrix: A list of lists",
+      "correct_answer": "",
+      "reference_solution": {
+        "python": "result = [item for row in matrix for item in row]"
+      },
+      "hint": "A nested list comprehension can iterate over rows and then items within each row.",
+      "existing_languages": [
+        "python"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "typescript",
+        "java"
+      ],
+      "review_notes": [
+        "Java variant uses the same data as a JSON input string; complex nested inputs may need starter parsing helpers before import.",
+        "code_hidden_output: array/list output should be JSON-stringified in TypeScript and returned as JSON text in Java.",
+        "code_sample_output: array/list output should be JSON-stringified in TypeScript and returned as JSON text in Java."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'matrix': [[1, 2], [3, 4], [5]]}",
+          "code_sample_output": "[1, 2, 3, 4, 5]",
+          "code_hidden_input": "{'matrix': [[10, 20], [30]]}",
+          "code_hidden_output": "[10, 20, 30]"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"matrix\":[[1,2],[3,4],[5]]}",
+          "code_sample_output": "[1,2,3,4,5]",
+          "code_hidden_input": "{\"matrix\":[[10,20],[30]]}",
+          "code_hidden_output": "[10,20,30]"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"matrix\":[[1,2],[3,4],[5]]}",
+          "code_sample_output": "[1,2,3,4,5]",
+          "code_hidden_input": "{\"matrix\":[[10,20],[30]]}",
+          "code_hidden_output": "[10,20,30]"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 8,
+      "source": {
+        "file": "generate_coding_questions.py",
+        "list": "python_questions",
+        "index": 8,
+        "language": "python"
+      },
+      "category": "Coding",
+      "difficulty": "Hard",
+      "description": "Solve this coding challenge in the selected language. Find the two numbers in a list that add up to a target sum. Set `result` to a list containing their indices. Input: - nums: A list of integers - target: The target sum For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Find the two numbers in a list that add up to a target sum. Set `result` to a list containing their indices. Input: - nums: A list of integers - target: The target sum",
+      "correct_answer": "",
+      "reference_solution": {
+        "python": "seen = {}\nfor i, n in enumerate(nums):\n    if target - n in seen:\n        result = [seen[target - n], i]\n        break\n    seen[n] = i"
+      },
+      "hint": "Use a dictionary to store numbers you have already seen and their indices.",
+      "existing_languages": [
+        "python"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "typescript",
+        "java"
+      ],
+      "review_notes": [
+        "Java variant uses the same data as a JSON input string; complex nested inputs may need starter parsing helpers before import.",
+        "code_hidden_output: array/list output should be JSON-stringified in TypeScript and returned as JSON text in Java.",
+        "code_sample_output: array/list output should be JSON-stringified in TypeScript and returned as JSON text in Java."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'nums': [2, 7, 11, 15], 'target': 9}",
+          "code_sample_output": "[0, 1]",
+          "code_hidden_input": "{'nums': [3, 2, 4], 'target': 6}",
+          "code_hidden_output": "[1, 2]"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"nums\":[2,7,11,15],\"target\":9}",
+          "code_sample_output": "[0,1]",
+          "code_hidden_input": "{\"nums\":[3,2,4],\"target\":6}",
+          "code_hidden_output": "[1,2]"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"nums\":[2,7,11,15],\"target\":9}",
+          "code_sample_output": "[0,1]",
+          "code_hidden_input": "{\"nums\":[3,2,4],\"target\":6}",
+          "code_hidden_output": "[1,2]"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 9,
+      "source": {
+        "file": "generate_coding_questions.py",
+        "list": "python_questions",
+        "index": 9,
+        "language": "python"
+      },
+      "category": "Coding",
+      "difficulty": "Hard",
+      "description": "Solve this coding challenge in the selected language. Check whether a string of brackets is properly balanced. Set `result` to True if every opening bracket has a matching closer in the right order, False otherwise. Bracket pairs: (), [], {}. Input: - s: A string of brackets For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Check whether a string of brackets is properly balanced. Set `result` to True if every opening bracket has a matching closer in the right order, False otherwise. Bracket pairs: (), [], {}. Input: - s: A string of brackets",
+      "correct_answer": "",
+      "reference_solution": {
+        "python": "stack = []\npairs = {')': '(', ']': '[', '}': '{'}\nresult = True\nfor c in s:\n    if c in '([{':\n        stack.append(c)\n    elif c in pairs:\n        if not stack or stack[-1] != pairs[c]:\n            result = False\n            break\n        stack.pop()\nelse:\n    result = len(stack) == 0"
+      },
+      "hint": "Use a stack to track opening brackets and match them with closing ones.",
+      "existing_languages": [
+        "python"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "typescript",
+        "java"
+      ],
+      "review_notes": [
+        "Java variant uses the same data as a JSON input string; complex nested inputs may need starter parsing helpers before import."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'s': '({[]})'}",
+          "code_sample_output": "True",
+          "code_hidden_input": "{'s': '([)]'}",
+          "code_hidden_output": "False"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"s\":\"({[]})\"}",
+          "code_sample_output": "true",
+          "code_hidden_input": "{\"s\":\"([)]\"}",
+          "code_hidden_output": "false"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"s\":\"({[]})\"}",
+          "code_sample_output": "true",
+          "code_hidden_input": "{\"s\":\"([)]\"}",
+          "code_hidden_output": "false"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 10,
+      "source": {
+        "file": "generate_coding_questions.py",
+        "list": "python_questions",
+        "index": 10,
+        "language": "python"
+      },
+      "category": "Coding",
+      "difficulty": "Hard",
+      "description": "Solve this coding challenge in the selected language. Given two strings, find the length of their longest common subsequence (not substring — characters don't need to be adjacent). Set `result` to that length. Input: - s1: First string - s2: Second string For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Given two strings, find the length of their longest common subsequence (not substring — characters don't need to be adjacent). Set `result` to that length. Input: - s1: First string - s2: Second string",
+      "correct_answer": "",
+      "reference_solution": {
+        "python": "m, n = len(s1), len(s2)\ndp = [[0] * (n + 1) for _ in range(m + 1)]\nfor i in range(1, m + 1):\n    for j in range(1, n + 1):\n        if s1[i-1] == s2[j-1]:\n            dp[i][j] = dp[i-1][j-1] + 1\n        else:\n            dp[i][j] = max(dp[i-1][j], dp[i][j-1])\nresult = dp[m][n]"
+      },
+      "hint": "Use dynamic programming with a 2D table. Compare characters and build up from subproblems.",
+      "existing_languages": [
+        "python"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "typescript",
+        "java"
+      ],
+      "review_notes": [
+        "Java variant uses the same data as a JSON input string; complex nested inputs may need starter parsing helpers before import."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'s1': 'abcde', 's2': 'ace'}",
+          "code_sample_output": "3",
+          "code_hidden_input": "{'s1': 'abc', 's2': 'def'}",
+          "code_hidden_output": "0"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"s1\":\"abcde\",\"s2\":\"ace\"}",
+          "code_sample_output": "3",
+          "code_hidden_input": "{\"s1\":\"abc\",\"s2\":\"def\"}",
+          "code_hidden_output": "0"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"s1\":\"abcde\",\"s2\":\"ace\"}",
+          "code_sample_output": "3",
+          "code_hidden_input": "{\"s1\":\"abc\",\"s2\":\"def\"}",
+          "code_hidden_output": "0"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 11,
+      "source": {
+        "file": "generate_coding_questions.py",
+        "list": "typescript_questions",
+        "index": 1,
+        "language": "typescript"
+      },
+      "category": "Coding",
+      "difficulty": "Easy",
+      "description": "Solve this coding challenge in the selected language. You have a temperature in Celsius. Convert it to Fahrenheit and store in `result`. Input: - c: Temperature in Celsius For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "You have a temperature in Celsius. Convert it to Fahrenheit and store in `result`. Input: - c: Temperature in Celsius",
+      "correct_answer": "",
+      "reference_solution": {
+        "typescript": "const result = c * 9 / 5 + 32;"
+      },
+      "hint": "The formula is F = C * 9/5 + 32.",
+      "existing_languages": [
+        "typescript"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "python",
+        "java"
+      ],
+      "review_notes": [
+        "Java variant uses the same data as a JSON input string; complex nested inputs may need starter parsing helpers before import."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'c': 0}",
+          "code_sample_output": "32",
+          "code_hidden_input": "{'c': 100}",
+          "code_hidden_output": "212"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"c\":0}",
+          "code_sample_output": "32",
+          "code_hidden_input": "{\"c\":100}",
+          "code_hidden_output": "212"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"c\":0}",
+          "code_sample_output": "32",
+          "code_hidden_input": "{\"c\":100}",
+          "code_hidden_output": "212"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 12,
+      "source": {
+        "file": "generate_coding_questions.py",
+        "list": "typescript_questions",
+        "index": 2,
+        "language": "typescript"
+      },
+      "category": "Coding",
+      "difficulty": "Easy",
+      "description": "Solve this coding challenge in the selected language. Count how many words are in a sentence. Words are separated by spaces. Store the count in `result`. Input: - s: A string For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Count how many words are in a sentence. Words are separated by spaces. Store the count in `result`. Input: - s: A string",
+      "correct_answer": "",
+      "reference_solution": {
+        "typescript": "const result = s.trim().split(/\\s+/).length;"
+      },
+      "hint": "Split the string on whitespace and count the resulting array length.",
+      "existing_languages": [
+        "typescript"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "python",
+        "java"
+      ],
+      "review_notes": [
+        "Java variant uses the same data as a JSON input string; complex nested inputs may need starter parsing helpers before import."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'s': 'hello world foo'}",
+          "code_sample_output": "3",
+          "code_hidden_input": "{'s': 'one two three four five'}",
+          "code_hidden_output": "5"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"s\":\"hello world foo\"}",
+          "code_sample_output": "3",
+          "code_hidden_input": "{\"s\":\"one two three four five\"}",
+          "code_hidden_output": "5"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"s\":\"hello world foo\"}",
+          "code_sample_output": "3",
+          "code_hidden_input": "{\"s\":\"one two three four five\"}",
+          "code_hidden_output": "5"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 13,
+      "source": {
+        "file": "generate_coding_questions.py",
+        "list": "typescript_questions",
+        "index": 3,
+        "language": "typescript"
+      },
+      "category": "Coding",
+      "difficulty": "Easy",
+      "description": "Solve this coding challenge in the selected language. Check whether an array contains a specific value. Set `result` to true or false. Input: - arr: An array - val: A value to search for For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Check whether an array contains a specific value. Set `result` to true or false. Input: - arr: An array - val: A value to search for",
+      "correct_answer": "",
+      "reference_solution": {
+        "typescript": "const result = arr.includes(val);"
+      },
+      "hint": "Arrays have an includes() method that checks for membership.",
+      "existing_languages": [
+        "typescript"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "python",
+        "java"
+      ],
+      "review_notes": [
+        "Java variant uses the same data as a JSON input string; complex nested inputs may need starter parsing helpers before import."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'arr': [1, 2, 3, 4, 5], 'val': 3}",
+          "code_sample_output": "True",
+          "code_hidden_input": "{'arr': [10, 20, 30], 'val': 15}",
+          "code_hidden_output": "False"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"arr\":[1,2,3,4,5],\"val\":3}",
+          "code_sample_output": "true",
+          "code_hidden_input": "{\"arr\":[10,20,30],\"val\":15}",
+          "code_hidden_output": "false"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"arr\":[1,2,3,4,5],\"val\":3}",
+          "code_sample_output": "true",
+          "code_hidden_input": "{\"arr\":[10,20,30],\"val\":15}",
+          "code_hidden_output": "false"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 14,
+      "source": {
+        "file": "generate_coding_questions.py",
+        "list": "typescript_questions",
+        "index": 4,
+        "language": "typescript"
+      },
+      "category": "Coding",
+      "difficulty": "Easy",
+      "description": "Solve this coding challenge in the selected language. Repeat a string a given number of times and store in `result`. Input: - s: A string - n: Number of repetitions For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Repeat a string a given number of times and store in `result`. Input: - s: A string - n: Number of repetitions",
+      "correct_answer": "",
+      "reference_solution": {
+        "typescript": "const result = s.repeat(n);"
+      },
+      "hint": "Strings have a repeat() method.",
+      "existing_languages": [
+        "typescript"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "python",
+        "java"
+      ],
+      "review_notes": [
+        "Java variant uses the same data as a JSON input string; complex nested inputs may need starter parsing helpers before import."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'s': 'ab', 'n': 3}",
+          "code_sample_output": "ababab",
+          "code_hidden_input": "{'s': 'xyz', 'n': 2}",
+          "code_hidden_output": "xyzxyz"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"s\":\"ab\",\"n\":3}",
+          "code_sample_output": "ababab",
+          "code_hidden_input": "{\"s\":\"xyz\",\"n\":2}",
+          "code_hidden_output": "xyzxyz"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"s\":\"ab\",\"n\":3}",
+          "code_sample_output": "ababab",
+          "code_hidden_input": "{\"s\":\"xyz\",\"n\":2}",
+          "code_hidden_output": "xyzxyz"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 15,
+      "source": {
+        "file": "generate_coding_questions.py",
+        "list": "typescript_questions",
+        "index": 5,
+        "language": "typescript"
+      },
+      "category": "Coding",
+      "difficulty": "Moderate",
+      "description": "Solve this coding challenge in the selected language. Implement FizzBuzz for a single number. Set `result` to 'FizzBuzz' if n is divisible by both 3 and 5, 'Fizz' if only by 3, 'Buzz' if only by 5, or the number as a string otherwise. Input: - n: A positive integer For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Implement FizzBuzz for a single number. Set `result` to 'FizzBuzz' if n is divisible by both 3 and 5, 'Fizz' if only by 3, 'Buzz' if only by 5, or the number as a string otherwise. Input: - n: A positive integer",
+      "correct_answer": "",
+      "reference_solution": {
+        "typescript": "const result = n % 15 === 0 ? \"FizzBuzz\" : n % 3 === 0 ? \"Fizz\" : n % 5 === 0 ? \"Buzz\" : String(n);"
+      },
+      "hint": "Check divisibility by 15 first (both 3 and 5), then 3, then 5.",
+      "existing_languages": [
+        "typescript"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "python",
+        "java"
+      ],
+      "review_notes": [
+        "Java variant uses the same data as a JSON input string; complex nested inputs may need starter parsing helpers before import."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'n': 15}",
+          "code_sample_output": "FizzBuzz",
+          "code_hidden_input": "{'n': 9}",
+          "code_hidden_output": "Fizz"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"n\":15}",
+          "code_sample_output": "FizzBuzz",
+          "code_hidden_input": "{\"n\":9}",
+          "code_hidden_output": "Fizz"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"n\":15}",
+          "code_sample_output": "FizzBuzz",
+          "code_hidden_input": "{\"n\":9}",
+          "code_hidden_output": "Fizz"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 16,
+      "source": {
+        "file": "generate_coding_questions.py",
+        "list": "typescript_questions",
+        "index": 6,
+        "language": "typescript"
+      },
+      "category": "Coding",
+      "difficulty": "Moderate",
+      "description": "Solve this coding challenge in the selected language. Swap the keys and values of an object. Set `result` to the new object. Input: - obj: An object with string values For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Swap the keys and values of an object. Set `result` to the new object. Input: - obj: An object with string values",
+      "correct_answer": "",
+      "reference_solution": {
+        "typescript": "const result: Record<string, string> = {}; for (const [k, v] of Object.entries(obj)) result[v as string] = k;"
+      },
+      "hint": "Use Object.entries() to iterate and build a new object with keys and values flipped.",
+      "existing_languages": [
+        "typescript"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "python",
+        "java"
+      ],
+      "review_notes": [
+        "Java variant uses the same data as a JSON input string; complex nested inputs may need starter parsing helpers before import.",
+        "code_hidden_output: object output should be JSON-stringified in TypeScript and returned as JSON text in Java.",
+        "code_sample_output: object output should be JSON-stringified in TypeScript and returned as JSON text in Java."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'obj': {'a': '1', 'b': '2', 'c': '3'}}",
+          "code_sample_output": "{'1': 'a', '2': 'b', '3': 'c'}",
+          "code_hidden_input": "{'obj': {'name': 'alice', 'role': 'admin'}}",
+          "code_hidden_output": "{'alice': 'name', 'admin': 'role'}"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"obj\":{\"a\":\"1\",\"b\":\"2\",\"c\":\"3\"}}",
+          "code_sample_output": "{\"1\":\"a\",\"2\":\"b\",\"3\":\"c\"}",
+          "code_hidden_input": "{\"obj\":{\"name\":\"alice\",\"role\":\"admin\"}}",
+          "code_hidden_output": "{\"alice\":\"name\",\"admin\":\"role\"}"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"obj\":{\"a\":\"1\",\"b\":\"2\",\"c\":\"3\"}}",
+          "code_sample_output": "{\"1\":\"a\",\"2\":\"b\",\"3\":\"c\"}",
+          "code_hidden_input": "{\"obj\":{\"name\":\"alice\",\"role\":\"admin\"}}",
+          "code_hidden_output": "{\"alice\":\"name\",\"admin\":\"role\"}"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 17,
+      "source": {
+        "file": "generate_coding_questions.py",
+        "list": "typescript_questions",
+        "index": 7,
+        "language": "typescript"
+      },
+      "category": "Coding",
+      "difficulty": "Moderate",
+      "description": "Solve this coding challenge in the selected language. Convert a sentence to title case — capitalize the first letter of each word, lowercase the rest. Store in `result`. Input: - s: A string For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Convert a sentence to title case — capitalize the first letter of each word, lowercase the rest. Store in `result`. Input: - s: A string",
+      "correct_answer": "",
+      "reference_solution": {
+        "typescript": "const result = s.split(\" \").map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(\" \");"
+      },
+      "hint": "Split on spaces, capitalize the first character of each word, then join back.",
+      "existing_languages": [
+        "typescript"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "python",
+        "java"
+      ],
+      "review_notes": [
+        "Java variant uses the same data as a JSON input string; complex nested inputs may need starter parsing helpers before import."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'s': 'hello world'}",
+          "code_sample_output": "Hello World",
+          "code_hidden_input": "{'s': 'the quick brown fox'}",
+          "code_hidden_output": "The Quick Brown Fox"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"s\":\"hello world\"}",
+          "code_sample_output": "Hello World",
+          "code_hidden_input": "{\"s\":\"the quick brown fox\"}",
+          "code_hidden_output": "The Quick Brown Fox"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"s\":\"hello world\"}",
+          "code_sample_output": "Hello World",
+          "code_hidden_input": "{\"s\":\"the quick brown fox\"}",
+          "code_hidden_output": "The Quick Brown Fox"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 18,
+      "source": {
+        "file": "generate_coding_questions.py",
+        "list": "typescript_questions",
+        "index": 8,
+        "language": "typescript"
+      },
+      "category": "Coding",
+      "difficulty": "Hard",
+      "description": "Solve this coding challenge in the selected language. Find the elements that appear in both arrays (intersection), preserving the order from the first array. Store in `result`. Input: - a: First array - b: Second array For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Find the elements that appear in both arrays (intersection), preserving the order from the first array. Store in `result`. Input: - a: First array - b: Second array",
+      "correct_answer": "",
+      "reference_solution": {
+        "typescript": "const setB = new Set(b); const result = a.filter((x: any) => setB.has(x));"
+      },
+      "hint": "Put one array into a Set for O(1) lookups, then filter the other array.",
+      "existing_languages": [
+        "typescript"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "python",
+        "java"
+      ],
+      "review_notes": [
+        "Java variant uses the same data as a JSON input string; complex nested inputs may need starter parsing helpers before import.",
+        "code_hidden_output: array/list output should be JSON-stringified in TypeScript and returned as JSON text in Java.",
+        "code_sample_output: array/list output should be JSON-stringified in TypeScript and returned as JSON text in Java."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'a': [1, 2, 3, 4, 5], 'b': [2, 4, 6]}",
+          "code_sample_output": "[2, 4]",
+          "code_hidden_input": "{'a': [10, 20, 30], 'b': [30, 40, 10]}",
+          "code_hidden_output": "[10, 30]"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"a\":[1,2,3,4,5],\"b\":[2,4,6]}",
+          "code_sample_output": "[2,4]",
+          "code_hidden_input": "{\"a\":[10,20,30],\"b\":[30,40,10]}",
+          "code_hidden_output": "[10,30]"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"a\":[1,2,3,4,5],\"b\":[2,4,6]}",
+          "code_sample_output": "[2,4]",
+          "code_hidden_input": "{\"a\":[10,20,30],\"b\":[30,40,10]}",
+          "code_hidden_output": "[10,30]"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 19,
+      "source": {
+        "file": "generate_coding_questions.py",
+        "list": "typescript_questions",
+        "index": 9,
+        "language": "typescript"
+      },
+      "category": "Coding",
+      "difficulty": "Hard",
+      "description": "Solve this coding challenge in the selected language. Apply run-length encoding to a string. Replace consecutive identical characters with the character followed by its count. Store in `result`. For example 'aaabbc' becomes 'a3b2c1'. Input: - s: A string For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Apply run-length encoding to a string. Replace consecutive identical characters with the character followed by its count. Store in `result`. For example 'aaabbc' becomes 'a3b2c1'. Input: - s: A string",
+      "correct_answer": "",
+      "reference_solution": {
+        "typescript": "let result = \"\"; let i = 0; while (i < s.length) { let c = s[i]; let count = 0; while (i < s.length && s[i] === c) { count++; i++; } result += c + count; }"
+      },
+      "hint": "Walk through the string, counting consecutive identical characters.",
+      "existing_languages": [
+        "typescript"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "python",
+        "java"
+      ],
+      "review_notes": [
+        "Java variant uses the same data as a JSON input string; complex nested inputs may need starter parsing helpers before import."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'s': 'aaabbc'}",
+          "code_sample_output": "a3b2c1",
+          "code_hidden_input": "{'s': 'wwwwaaadexxxxxx'}",
+          "code_hidden_output": "w4a3d1e1x6"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"s\":\"aaabbc\"}",
+          "code_sample_output": "a3b2c1",
+          "code_hidden_input": "{\"s\":\"wwwwaaadexxxxxx\"}",
+          "code_hidden_output": "w4a3d1e1x6"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"s\":\"aaabbc\"}",
+          "code_sample_output": "a3b2c1",
+          "code_hidden_input": "{\"s\":\"wwwwaaadexxxxxx\"}",
+          "code_hidden_output": "w4a3d1e1x6"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 20,
+      "source": {
+        "file": "generate_coding_questions.py",
+        "list": "typescript_questions",
+        "index": 10,
+        "language": "typescript"
+      },
+      "category": "Coding",
+      "difficulty": "Hard",
+      "description": "Solve this coding challenge in the selected language. Transpose a matrix — rows become columns and columns become rows. Store the transposed matrix in `result`. Input: - matrix: A 2D array of numbers For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Transpose a matrix — rows become columns and columns become rows. Store the transposed matrix in `result`. Input: - matrix: A 2D array of numbers",
+      "correct_answer": "",
+      "reference_solution": {
+        "typescript": "const result = matrix[0].map((_: any, i: number) => matrix.map((row: any) => row[i]));"
+      },
+      "hint": "Map over column indices, and for each column index, collect that element from every row.",
+      "existing_languages": [
+        "typescript"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "python",
+        "java"
+      ],
+      "review_notes": [
+        "Java variant uses the same data as a JSON input string; complex nested inputs may need starter parsing helpers before import.",
+        "code_hidden_output: array/list output should be JSON-stringified in TypeScript and returned as JSON text in Java.",
+        "code_sample_output: array/list output should be JSON-stringified in TypeScript and returned as JSON text in Java."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'matrix': [[1, 2, 3], [4, 5, 6]]}",
+          "code_sample_output": "[[1, 4], [2, 5], [3, 6]]",
+          "code_hidden_input": "{'matrix': [[1, 2], [3, 4], [5, 6]]}",
+          "code_hidden_output": "[[1, 3, 5], [2, 4, 6]]"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"matrix\":[[1,2,3],[4,5,6]]}",
+          "code_sample_output": "[[1,4],[2,5],[3,6]]",
+          "code_hidden_input": "{\"matrix\":[[1,2],[3,4],[5,6]]}",
+          "code_hidden_output": "[[1,3,5],[2,4,6]]"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"matrix\":[[1,2,3],[4,5,6]]}",
+          "code_sample_output": "[[1,4],[2,5],[3,6]]",
+          "code_hidden_input": "{\"matrix\":[[1,2],[3,4],[5,6]]}",
+          "code_hidden_output": "[[1,3,5],[2,4,6]]"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 21,
+      "source": {
+        "file": "generate_coding_questions.py",
+        "list": "java_questions",
+        "index": 1,
+        "language": "java"
+      },
+      "category": "Coding",
+      "difficulty": "Easy",
+      "description": "Solve this coding challenge in the selected language. Two numbers x and y are provided as JSON. Write a solve() method that parses them and returns their product. Example input: {\"x\": 3, \"y\": 7} → \"21\" For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Two numbers x and y are provided as JSON. Write a solve() method that parses them and returns their product. Example input: {\"x\": 3, \"y\": 7} → \"21\"",
+      "correct_answer": "",
+      "reference_solution": {
+        "java": "public static String solve(String input) {\n    String clean = input.replaceAll(\"[{}\"]\", \"\");\n    String[] parts = clean.split(\",\");\n    int x = 0, y = 0;\n    for (String p : parts) {\n        String[] kv = p.split(\":\");\n        String key = kv[0].trim();\n        int val = Integer.parseInt(kv[1].trim());\n        if (key.equals(\"x\")) x = val;\n        else if (key.equals(\"y\")) y = val;\n    }\n    return String.valueOf(x * y);\n}"
+      },
+      "hint": "Parse x and y from the JSON string, then multiply them.",
+      "existing_languages": [
+        "java"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "python",
+        "typescript"
+      ],
+      "review_notes": [
+        "Python/TypeScript inputs were derived from the Java JSON input string."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'x': 3, 'y': 7}",
+          "code_sample_output": "21",
+          "code_hidden_input": "{'x': 12, 'y': 5}",
+          "code_hidden_output": "60"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"x\":3,\"y\":7}",
+          "code_sample_output": "21",
+          "code_hidden_input": "{\"x\":12,\"y\":5}",
+          "code_hidden_output": "60"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"x\":3,\"y\":7}",
+          "code_sample_output": "21",
+          "code_hidden_input": "{\"x\":12,\"y\":5}",
+          "code_hidden_output": "60"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 22,
+      "source": {
+        "file": "generate_coding_questions.py",
+        "list": "java_questions",
+        "index": 2,
+        "language": "java"
+      },
+      "category": "Coding",
+      "difficulty": "Easy",
+      "description": "Solve this coding challenge in the selected language. Given a number n as JSON, determine if it is positive, negative, or zero. Return the word as a string. Example: {\"n\": 5} → \"positive\" For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Given a number n as JSON, determine if it is positive, negative, or zero. Return the word as a string. Example: {\"n\": 5} → \"positive\"",
+      "correct_answer": "",
+      "reference_solution": {
+        "java": "public static String solve(String input) {\n    String clean = input.replaceAll(\"[{}\"]\", \"\");\n    int n = Integer.parseInt(clean.split(\":\")[1].trim());\n    return n > 0 ? \"positive\" : n < 0 ? \"negative\" : \"zero\";\n}"
+      },
+      "hint": "Compare n with 0 using conditional operators.",
+      "existing_languages": [
+        "java"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "python",
+        "typescript"
+      ],
+      "review_notes": [
+        "Python/TypeScript inputs were derived from the Java JSON input string."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'n': 5}",
+          "code_sample_output": "positive",
+          "code_hidden_input": "{'n': -3}",
+          "code_hidden_output": "negative"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"n\":5}",
+          "code_sample_output": "positive",
+          "code_hidden_input": "{\"n\":-3}",
+          "code_hidden_output": "negative"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"n\":5}",
+          "code_sample_output": "positive",
+          "code_hidden_input": "{\"n\":-3}",
+          "code_hidden_output": "negative"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 23,
+      "source": {
+        "file": "generate_coding_questions.py",
+        "list": "java_questions",
+        "index": 3,
+        "language": "java"
+      },
+      "category": "Coding",
+      "difficulty": "Easy",
+      "description": "Solve this coding challenge in the selected language. A string s is provided as JSON. Return it converted to UPPERCASE. Example: {\"s\": \"hello\"} → \"HELLO\" For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "A string s is provided as JSON. Return it converted to UPPERCASE. Example: {\"s\": \"hello\"} → \"HELLO\"",
+      "correct_answer": "",
+      "reference_solution": {
+        "java": "public static String solve(String input) {\n    String s = input.split(\":\")[1].trim().replaceAll(\"[}\"]\", \"\").trim();\n    return s.toUpperCase();\n}"
+      },
+      "hint": "Java strings have a toUpperCase() method.",
+      "existing_languages": [
+        "java"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "python",
+        "typescript"
+      ],
+      "review_notes": [
+        "Python/TypeScript inputs were derived from the Java JSON input string."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'s': 'hello'}",
+          "code_sample_output": "HELLO",
+          "code_hidden_input": "{'s': 'java world'}",
+          "code_hidden_output": "JAVA WORLD"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"s\":\"hello\"}",
+          "code_sample_output": "HELLO",
+          "code_hidden_input": "{\"s\":\"java world\"}",
+          "code_hidden_output": "JAVA WORLD"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"s\":\"hello\"}",
+          "code_sample_output": "HELLO",
+          "code_hidden_input": "{\"s\":\"java world\"}",
+          "code_hidden_output": "JAVA WORLD"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 24,
+      "source": {
+        "file": "generate_coding_questions.py",
+        "list": "java_questions",
+        "index": 4,
+        "language": "java"
+      },
+      "category": "Coding",
+      "difficulty": "Easy",
+      "description": "Solve this coding challenge in the selected language. How long is a piece of string? Given a string s as JSON, return its character count. Example: {\"s\": \"hello\"} → \"5\" For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "How long is a piece of string? Given a string s as JSON, return its character count. Example: {\"s\": \"hello\"} → \"5\"",
+      "correct_answer": "",
+      "reference_solution": {
+        "java": "public static String solve(String input) {\n    String s = input.split(\":\")[1].trim().replaceAll(\"[}\"]\", \"\").trim();\n    return String.valueOf(s.length());\n}"
+      },
+      "hint": "Extract the string value and use the length() method.",
+      "existing_languages": [
+        "java"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "python",
+        "typescript"
+      ],
+      "review_notes": [
+        "Python/TypeScript inputs were derived from the Java JSON input string."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'s': 'hello'}",
+          "code_sample_output": "5",
+          "code_hidden_input": "{'s': 'java programming'}",
+          "code_hidden_output": "16"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"s\":\"hello\"}",
+          "code_sample_output": "5",
+          "code_hidden_input": "{\"s\":\"java programming\"}",
+          "code_hidden_output": "16"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"s\":\"hello\"}",
+          "code_sample_output": "5",
+          "code_hidden_input": "{\"s\":\"java programming\"}",
+          "code_hidden_output": "16"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 25,
+      "source": {
+        "file": "generate_coding_questions.py",
+        "list": "java_questions",
+        "index": 5,
+        "language": "java"
+      },
+      "category": "Coding",
+      "difficulty": "Moderate",
+      "description": "Solve this coding challenge in the selected language. Count the vowels (a, e, i, o, u — case insensitive) in a string provided as JSON. Return the count. Example: {\"s\": \"Hello World\"} → \"3\" For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Count the vowels (a, e, i, o, u — case insensitive) in a string provided as JSON. Return the count. Example: {\"s\": \"Hello World\"} → \"3\"",
+      "correct_answer": "",
+      "reference_solution": {
+        "java": "public static String solve(String input) {\n    String s = input.split(\":\")[1].trim().replaceAll(\"[}\"]\", \"\").trim().toLowerCase();\n    int count = 0;\n    for (char c : s.toCharArray()) {\n        if (\"aeiou\".indexOf(c) >= 0) count++;\n    }\n    return String.valueOf(count);\n}"
+      },
+      "hint": "Loop through each character and check if it is one of aeiou.",
+      "existing_languages": [
+        "java"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "python",
+        "typescript"
+      ],
+      "review_notes": [
+        "Python/TypeScript inputs were derived from the Java JSON input string."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'s': 'Hello World'}",
+          "code_sample_output": "3",
+          "code_hidden_input": "{'s': 'aeiou'}",
+          "code_hidden_output": "5"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"s\":\"Hello World\"}",
+          "code_sample_output": "3",
+          "code_hidden_input": "{\"s\":\"aeiou\"}",
+          "code_hidden_output": "5"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"s\":\"Hello World\"}",
+          "code_sample_output": "3",
+          "code_hidden_input": "{\"s\":\"aeiou\"}",
+          "code_hidden_output": "5"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 26,
+      "source": {
+        "file": "generate_coding_questions.py",
+        "list": "java_questions",
+        "index": 6,
+        "language": "java"
+      },
+      "category": "Coding",
+      "difficulty": "Moderate",
+      "description": "Solve this coding challenge in the selected language. Reverse the order of words in a sentence. Given a string s as JSON, return the words in reverse order. Example: {\"s\": \"hello world foo\"} → \"foo world hello\" For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Reverse the order of words in a sentence. Given a string s as JSON, return the words in reverse order. Example: {\"s\": \"hello world foo\"} → \"foo world hello\"",
+      "correct_answer": "",
+      "reference_solution": {
+        "java": "public static String solve(String input) {\n    String s = input.split(\":\")[1].trim().replaceAll(\"[}\"]\", \"\").trim();\n    String[] words = s.split(\" \");\n    StringBuilder sb = new StringBuilder();\n    for (int i = words.length - 1; i >= 0; i--) {\n        if (sb.length() > 0) sb.append(\" \");\n        sb.append(words[i]);\n    }\n    return sb.toString();\n}"
+      },
+      "hint": "Split the string into words, then iterate in reverse order.",
+      "existing_languages": [
+        "java"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "python",
+        "typescript"
+      ],
+      "review_notes": [
+        "Python/TypeScript inputs were derived from the Java JSON input string."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'s': 'hello world foo'}",
+          "code_sample_output": "foo world hello",
+          "code_hidden_input": "{'s': 'the quick brown fox'}",
+          "code_hidden_output": "fox brown quick the"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"s\":\"hello world foo\"}",
+          "code_sample_output": "foo world hello",
+          "code_hidden_input": "{\"s\":\"the quick brown fox\"}",
+          "code_hidden_output": "fox brown quick the"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"s\":\"hello world foo\"}",
+          "code_sample_output": "foo world hello",
+          "code_hidden_input": "{\"s\":\"the quick brown fox\"}",
+          "code_hidden_output": "fox brown quick the"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 27,
+      "source": {
+        "file": "generate_coding_questions.py",
+        "list": "java_questions",
+        "index": 7,
+        "language": "java"
+      },
+      "category": "Coding",
+      "difficulty": "Moderate",
+      "description": "Solve this coding challenge in the selected language. Find the greatest common divisor (GCD) of two numbers. Input is JSON with x and y. Example: {\"x\": 12, \"y\": 8} → \"4\" For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Find the greatest common divisor (GCD) of two numbers. Input is JSON with x and y. Example: {\"x\": 12, \"y\": 8} → \"4\"",
+      "correct_answer": "",
+      "reference_solution": {
+        "java": "public static String solve(String input) {\n    String clean = input.replaceAll(\"[{}\"]\", \"\");\n    String[] parts = clean.split(\",\");\n    int x = 0, y = 0;\n    for (String p : parts) {\n        String[] kv = p.split(\":\");\n        String key = kv[0].trim();\n        int val = Integer.parseInt(kv[1].trim());\n        if (key.equals(\"x\")) x = val;\n        else if (key.equals(\"y\")) y = val;\n    }\n    while (y != 0) { int t = y; y = x % y; x = t; }\n    return String.valueOf(x);\n}"
+      },
+      "hint": "Use the Euclidean algorithm: repeatedly replace the larger number with the remainder.",
+      "existing_languages": [
+        "java"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "python",
+        "typescript"
+      ],
+      "review_notes": [
+        "Python/TypeScript inputs were derived from the Java JSON input string."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'x': 12, 'y': 8}",
+          "code_sample_output": "4",
+          "code_hidden_input": "{'x': 35, 'y': 14}",
+          "code_hidden_output": "7"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"x\":12,\"y\":8}",
+          "code_sample_output": "4",
+          "code_hidden_input": "{\"x\":35,\"y\":14}",
+          "code_hidden_output": "7"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"x\":12,\"y\":8}",
+          "code_sample_output": "4",
+          "code_hidden_input": "{\"x\":35,\"y\":14}",
+          "code_hidden_output": "7"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 28,
+      "source": {
+        "file": "generate_coding_questions.py",
+        "list": "java_questions",
+        "index": 8,
+        "language": "java"
+      },
+      "category": "Coding",
+      "difficulty": "Hard",
+      "description": "Solve this coding challenge in the selected language. Is it a palindrome? Given a string s as JSON, return \"true\" if it reads the same forwards and backwards (case-insensitive), \"false\" otherwise. Example: {\"s\": \"Racecar\"} → \"true\" For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Is it a palindrome? Given a string s as JSON, return \"true\" if it reads the same forwards and backwards (case-insensitive), \"false\" otherwise. Example: {\"s\": \"Racecar\"} → \"true\"",
+      "correct_answer": "",
+      "reference_solution": {
+        "java": "public static String solve(String input) {\n    String s = input.split(\":\")[1].trim().replaceAll(\"[}\"]\", \"\").trim().toLowerCase();\n    String rev = new StringBuilder(s).reverse().toString();\n    return String.valueOf(s.equals(rev));\n}"
+      },
+      "hint": "Convert to lowercase, reverse it, and compare with the original.",
+      "existing_languages": [
+        "java"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "python",
+        "typescript"
+      ],
+      "review_notes": [
+        "Python/TypeScript inputs were derived from the Java JSON input string."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'s': 'Racecar'}",
+          "code_sample_output": "True",
+          "code_hidden_input": "{'s': 'hello'}",
+          "code_hidden_output": "False"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"s\":\"Racecar\"}",
+          "code_sample_output": "true",
+          "code_hidden_input": "{\"s\":\"hello\"}",
+          "code_hidden_output": "false"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"s\":\"Racecar\"}",
+          "code_sample_output": "true",
+          "code_hidden_input": "{\"s\":\"hello\"}",
+          "code_hidden_output": "false"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 29,
+      "source": {
+        "file": "generate_coding_questions.py",
+        "list": "java_questions",
+        "index": 9,
+        "language": "java"
+      },
+      "category": "Coding",
+      "difficulty": "Hard",
+      "description": "Solve this coding challenge in the selected language. Sum all prime numbers below n. Input is JSON with a number n. Use the Sieve of Eratosthenes. Example: {\"n\": 10} → \"17\" (2+3+5+7) For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Sum all prime numbers below n. Input is JSON with a number n. Use the Sieve of Eratosthenes. Example: {\"n\": 10} → \"17\" (2+3+5+7)",
+      "correct_answer": "",
+      "reference_solution": {
+        "java": "public static String solve(String input) {\n    String clean = input.replaceAll(\"[{}\"]\", \"\");\n    int n = Integer.parseInt(clean.split(\":\")[1].trim());\n    boolean[] sieve = new boolean[n];\n    java.util.Arrays.fill(sieve, true);\n    if (n > 0) sieve[0] = false;\n    if (n > 1) sieve[1] = false;\n    for (int i = 2; i * i < n; i++) {\n        if (sieve[i]) for (int j = i * i; j < n; j += i) sieve[j] = false;\n    }\n    long sum = 0;\n    for (int i = 2; i < n; i++) if (sieve[i]) sum += i;\n    return String.valueOf(sum);\n}"
+      },
+      "hint": "Use the Sieve of Eratosthenes to find all primes below n, then sum them.",
+      "existing_languages": [
+        "java"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "python",
+        "typescript"
+      ],
+      "review_notes": [
+        "Python/TypeScript inputs were derived from the Java JSON input string."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'n': 10}",
+          "code_sample_output": "17",
+          "code_hidden_input": "{'n': 20}",
+          "code_hidden_output": "77"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"n\":10}",
+          "code_sample_output": "17",
+          "code_hidden_input": "{\"n\":20}",
+          "code_hidden_output": "77"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"n\":10}",
+          "code_sample_output": "17",
+          "code_hidden_input": "{\"n\":20}",
+          "code_hidden_output": "77"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 30,
+      "source": {
+        "file": "generate_coding_questions.py",
+        "list": "java_questions",
+        "index": 10,
+        "language": "java"
+      },
+      "category": "Coding",
+      "difficulty": "Hard",
+      "description": "Solve this coding challenge in the selected language. Compute the nth Fibonacci number (0-indexed: fib(0)=0, fib(1)=1, fib(2)=1...). Input is JSON with n. Example: {\"n\": 6} → \"8\" For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Compute the nth Fibonacci number (0-indexed: fib(0)=0, fib(1)=1, fib(2)=1...). Input is JSON with n. Example: {\"n\": 6} → \"8\"",
+      "correct_answer": "",
+      "reference_solution": {
+        "java": "public static String solve(String input) {\n    String clean = input.replaceAll(\"[{}\"]\", \"\");\n    int n = Integer.parseInt(clean.split(\":\")[1].trim());\n    if (n <= 0) return \"0\";\n    if (n == 1) return \"1\";\n    long a = 0, b = 1;\n    for (int i = 2; i <= n; i++) { long t = a + b; a = b; b = t; }\n    return String.valueOf(b);\n}"
+      },
+      "hint": "Use two variables to track the previous two Fibonacci numbers and iterate.",
+      "existing_languages": [
+        "java"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "python",
+        "typescript"
+      ],
+      "review_notes": [
+        "Python/TypeScript inputs were derived from the Java JSON input string."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'n': 6}",
+          "code_sample_output": "8",
+          "code_hidden_input": "{'n': 10}",
+          "code_hidden_output": "55"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"n\":6}",
+          "code_sample_output": "8",
+          "code_hidden_input": "{\"n\":10}",
+          "code_hidden_output": "55"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"n\":6}",
+          "code_sample_output": "8",
+          "code_hidden_input": "{\"n\":10}",
+          "code_hidden_output": "55"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 31,
+      "source": {
+        "file": "generate_new_questions.py",
+        "list": "python_questions",
+        "index": 1,
+        "language": "python"
+      },
+      "category": "Coding",
+      "difficulty": "Easy",
+      "description": "Solve this coding challenge in the selected language. Given a list of numbers, find the second largest value. Input: - nums: A list of numbers For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Given a list of numbers, find the second largest value. Input: - nums: A list of numbers",
+      "correct_answer": "",
+      "reference_solution": {
+        "python": "result = sorted(set(nums), reverse=True)[1]"
+      },
+      "hint": "Sort the unique values in descending order and pick the second one.",
+      "existing_languages": [
+        "python"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "typescript",
+        "java"
+      ],
+      "review_notes": [
+        "Java variant uses the same data as a JSON input string; complex nested inputs may need starter parsing helpers before import."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'nums': [10, 5, 20, 15, 8]}",
+          "code_sample_output": "15",
+          "code_hidden_input": "{'nums': [100, 200, 50, 150, 75]}",
+          "code_hidden_output": "150"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"nums\":[10,5,20,15,8]}",
+          "code_sample_output": "15",
+          "code_hidden_input": "{\"nums\":[100,200,50,150,75]}",
+          "code_hidden_output": "150"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"nums\":[10,5,20,15,8]}",
+          "code_sample_output": "15",
+          "code_hidden_input": "{\"nums\":[100,200,50,150,75]}",
+          "code_hidden_output": "150"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 32,
+      "source": {
+        "file": "generate_new_questions.py",
+        "list": "python_questions",
+        "index": 2,
+        "language": "python"
+      },
+      "category": "Coding",
+      "difficulty": "Easy",
+      "description": "Solve this coding challenge in the selected language. Count how many times a specific character appears in a string (case-insensitive). Input: - s: A string - char: Character to count For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Count how many times a specific character appears in a string (case-insensitive). Input: - s: A string - char: Character to count",
+      "correct_answer": "",
+      "reference_solution": {
+        "python": "result = s.lower().count(char.lower())"
+      },
+      "hint": "Convert both to lowercase and use the count() method.",
+      "existing_languages": [
+        "python"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "typescript",
+        "java"
+      ],
+      "review_notes": [
+        "Java variant uses the same data as a JSON input string; complex nested inputs may need starter parsing helpers before import."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'s': 'Hello World', 'char': 'l'}",
+          "code_sample_output": "3",
+          "code_hidden_input": "{'s': 'Programming', 'char': 'g'}",
+          "code_hidden_output": "2"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"s\":\"Hello World\",\"char\":\"l\"}",
+          "code_sample_output": "3",
+          "code_hidden_input": "{\"s\":\"Programming\",\"char\":\"g\"}",
+          "code_hidden_output": "2"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"s\":\"Hello World\",\"char\":\"l\"}",
+          "code_sample_output": "3",
+          "code_hidden_input": "{\"s\":\"Programming\",\"char\":\"g\"}",
+          "code_hidden_output": "2"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 33,
+      "source": {
+        "file": "generate_new_questions.py",
+        "list": "python_questions",
+        "index": 3,
+        "language": "python"
+      },
+      "category": "Coding",
+      "difficulty": "Moderate",
+      "description": "Solve this coding challenge in the selected language. Given a list of words, group them by their first letter. Return a dictionary where keys are letters and values are lists of words. Input: - words: A list of words For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Given a list of words, group them by their first letter. Return a dictionary where keys are letters and values are lists of words. Input: - words: A list of words",
+      "correct_answer": "",
+      "reference_solution": {
+        "python": "result = {}\nfor word in words:\n    first = word[0].lower()\n    if first not in result:\n        result[first] = []\n    result[first].append(word)"
+      },
+      "hint": "Iterate through words and build a dictionary using the first letter as the key.",
+      "existing_languages": [
+        "python"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "typescript",
+        "java"
+      ],
+      "review_notes": [
+        "Java variant uses the same data as a JSON input string; complex nested inputs may need starter parsing helpers before import.",
+        "code_hidden_output: object output should be JSON-stringified in TypeScript and returned as JSON text in Java.",
+        "code_sample_output: object output should be JSON-stringified in TypeScript and returned as JSON text in Java."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'words': ['apple', 'banana', 'apricot', 'blueberry', 'cherry']}",
+          "code_sample_output": "{'a': ['apple', 'apricot'], 'b': ['banana', 'blueberry'], 'c': ['cherry']}",
+          "code_hidden_input": "{'words': ['dog', 'cat', 'duck', 'cow', 'deer']}",
+          "code_hidden_output": "{'d': ['dog', 'duck', 'deer'], 'c': ['cat', 'cow']}"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"words\":[\"apple\",\"banana\",\"apricot\",\"blueberry\",\"cherry\"]}",
+          "code_sample_output": "{\"a\":[\"apple\",\"apricot\"],\"b\":[\"banana\",\"blueberry\"],\"c\":[\"cherry\"]}",
+          "code_hidden_input": "{\"words\":[\"dog\",\"cat\",\"duck\",\"cow\",\"deer\"]}",
+          "code_hidden_output": "{\"d\":[\"dog\",\"duck\",\"deer\"],\"c\":[\"cat\",\"cow\"]}"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"words\":[\"apple\",\"banana\",\"apricot\",\"blueberry\",\"cherry\"]}",
+          "code_sample_output": "{\"a\":[\"apple\",\"apricot\"],\"b\":[\"banana\",\"blueberry\"],\"c\":[\"cherry\"]}",
+          "code_hidden_input": "{\"words\":[\"dog\",\"cat\",\"duck\",\"cow\",\"deer\"]}",
+          "code_hidden_output": "{\"d\":[\"dog\",\"duck\",\"deer\"],\"c\":[\"cat\",\"cow\"]}"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 34,
+      "source": {
+        "file": "generate_new_questions.py",
+        "list": "python_questions",
+        "index": 4,
+        "language": "python"
+      },
+      "category": "Coding",
+      "difficulty": "Moderate",
+      "description": "Solve this coding challenge in the selected language. Calculate the factorial of a number using iteration. Input: - n: A non-negative integer For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Calculate the factorial of a number using iteration. Input: - n: A non-negative integer",
+      "correct_answer": "",
+      "reference_solution": {
+        "python": "result = 1\nfor i in range(1, n + 1):\n    result *= i"
+      },
+      "hint": "Multiply all integers from 1 to n.",
+      "existing_languages": [
+        "python"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "typescript",
+        "java"
+      ],
+      "review_notes": [
+        "Java variant uses the same data as a JSON input string; complex nested inputs may need starter parsing helpers before import."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'n': 5}",
+          "code_sample_output": "120",
+          "code_hidden_input": "{'n': 7}",
+          "code_hidden_output": "5040"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"n\":5}",
+          "code_sample_output": "120",
+          "code_hidden_input": "{\"n\":7}",
+          "code_hidden_output": "5040"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"n\":5}",
+          "code_sample_output": "120",
+          "code_hidden_input": "{\"n\":7}",
+          "code_hidden_output": "5040"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 35,
+      "source": {
+        "file": "generate_new_questions.py",
+        "list": "python_questions",
+        "index": 5,
+        "language": "python"
+      },
+      "category": "Coding",
+      "difficulty": "Moderate",
+      "description": "Solve this coding challenge in the selected language. Remove all duplicate values from a list while preserving the original order. Input: - items: A list of items For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Remove all duplicate values from a list while preserving the original order. Input: - items: A list of items",
+      "correct_answer": "",
+      "reference_solution": {
+        "python": "seen = set()\nresult = []\nfor item in items:\n    if item not in seen:\n        seen.add(item)\n        result.append(item)"
+      },
+      "hint": "Use a set to track seen items and build a new list.",
+      "existing_languages": [
+        "python"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "typescript",
+        "java"
+      ],
+      "review_notes": [
+        "Java variant uses the same data as a JSON input string; complex nested inputs may need starter parsing helpers before import.",
+        "code_hidden_output: array/list output should be JSON-stringified in TypeScript and returned as JSON text in Java.",
+        "code_sample_output: array/list output should be JSON-stringified in TypeScript and returned as JSON text in Java."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'items': [1, 2, 2, 3, 4, 3, 5]}",
+          "code_sample_output": "[1, 2, 3, 4, 5]",
+          "code_hidden_input": "{'items': ['a', 'b', 'a', 'c', 'b', 'd']}",
+          "code_hidden_output": "['a', 'b', 'c', 'd']"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"items\":[1,2,2,3,4,3,5]}",
+          "code_sample_output": "[1,2,3,4,5]",
+          "code_hidden_input": "{\"items\":[\"a\",\"b\",\"a\",\"c\",\"b\",\"d\"]}",
+          "code_hidden_output": "[\"a\",\"b\",\"c\",\"d\"]"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"items\":[1,2,2,3,4,3,5]}",
+          "code_sample_output": "[1,2,3,4,5]",
+          "code_hidden_input": "{\"items\":[\"a\",\"b\",\"a\",\"c\",\"b\",\"d\"]}",
+          "code_hidden_output": "[\"a\",\"b\",\"c\",\"d\"]"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 36,
+      "source": {
+        "file": "generate_new_questions.py",
+        "list": "python_questions",
+        "index": 6,
+        "language": "python"
+      },
+      "category": "Coding",
+      "difficulty": "Hard",
+      "description": "Solve this coding challenge in the selected language. Find all prime numbers up to n using the Sieve of Eratosthenes. Return them as a list. Input: - n: Upper limit (exclusive) For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Find all prime numbers up to n using the Sieve of Eratosthenes. Return them as a list. Input: - n: Upper limit (exclusive)",
+      "correct_answer": "",
+      "reference_solution": {
+        "python": "sieve = [True] * n\nif n > 0:\n    sieve[0] = False\nif n > 1:\n    sieve[1] = False\nfor i in range(2, int(n**0.5) + 1):\n    if sieve[i]:\n        for j in range(i*i, n, i):\n            sieve[j] = False\nresult = [i for i in range(n) if sieve[i]]"
+      },
+      "hint": "Create a boolean array and mark multiples of each prime as non-prime.",
+      "existing_languages": [
+        "python"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "typescript",
+        "java"
+      ],
+      "review_notes": [
+        "Java variant uses the same data as a JSON input string; complex nested inputs may need starter parsing helpers before import.",
+        "code_hidden_output: array/list output should be JSON-stringified in TypeScript and returned as JSON text in Java.",
+        "code_sample_output: array/list output should be JSON-stringified in TypeScript and returned as JSON text in Java."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'n': 20}",
+          "code_sample_output": "[2, 3, 5, 7, 11, 13, 17, 19]",
+          "code_hidden_input": "{'n': 30}",
+          "code_hidden_output": "[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"n\":20}",
+          "code_sample_output": "[2,3,5,7,11,13,17,19]",
+          "code_hidden_input": "{\"n\":30}",
+          "code_hidden_output": "[2,3,5,7,11,13,17,19,23,29]"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"n\":20}",
+          "code_sample_output": "[2,3,5,7,11,13,17,19]",
+          "code_hidden_input": "{\"n\":30}",
+          "code_hidden_output": "[2,3,5,7,11,13,17,19,23,29]"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 37,
+      "source": {
+        "file": "generate_new_questions.py",
+        "list": "python_questions",
+        "index": 7,
+        "language": "python"
+      },
+      "category": "Coding",
+      "difficulty": "Hard",
+      "description": "Solve this coding challenge in the selected language. Rotate a list to the right by k positions. Input: - arr: A list - k: Number of positions to rotate For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Rotate a list to the right by k positions. Input: - arr: A list - k: Number of positions to rotate",
+      "correct_answer": "",
+      "reference_solution": {
+        "python": "k = k % len(arr) if arr else 0\nresult = arr[-k:] + arr[:-k] if k else arr"
+      },
+      "hint": "Use list slicing to move the last k elements to the front.",
+      "existing_languages": [
+        "python"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "typescript",
+        "java"
+      ],
+      "review_notes": [
+        "Java variant uses the same data as a JSON input string; complex nested inputs may need starter parsing helpers before import.",
+        "code_hidden_output: array/list output should be JSON-stringified in TypeScript and returned as JSON text in Java.",
+        "code_sample_output: array/list output should be JSON-stringified in TypeScript and returned as JSON text in Java."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'arr': [1, 2, 3, 4, 5], 'k': 2}",
+          "code_sample_output": "[4, 5, 1, 2, 3]",
+          "code_hidden_input": "{'arr': [10, 20, 30, 40], 'k': 3}",
+          "code_hidden_output": "[20, 30, 40, 10]"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"arr\":[1,2,3,4,5],\"k\":2}",
+          "code_sample_output": "[4,5,1,2,3]",
+          "code_hidden_input": "{\"arr\":[10,20,30,40],\"k\":3}",
+          "code_hidden_output": "[20,30,40,10]"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"arr\":[1,2,3,4,5],\"k\":2}",
+          "code_sample_output": "[4,5,1,2,3]",
+          "code_hidden_input": "{\"arr\":[10,20,30,40],\"k\":3}",
+          "code_hidden_output": "[20,30,40,10]"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 38,
+      "source": {
+        "file": "generate_new_questions.py",
+        "list": "typescript_questions",
+        "index": 1,
+        "language": "typescript"
+      },
+      "category": "Coding",
+      "difficulty": "Easy",
+      "description": "Solve this coding challenge in the selected language. Check if a number is even or odd. Set `result` to 'even' or 'odd'. Input: - num: A number For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Check if a number is even or odd. Set `result` to 'even' or 'odd'. Input: - num: A number",
+      "correct_answer": "",
+      "reference_solution": {
+        "typescript": "const result = num % 2 === 0 ? 'even' : 'odd';"
+      },
+      "hint": "Use the modulo operator to check divisibility by 2.",
+      "existing_languages": [
+        "typescript"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "python",
+        "java"
+      ],
+      "review_notes": [
+        "Java variant uses the same data as a JSON input string; complex nested inputs may need starter parsing helpers before import."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'num': 4}",
+          "code_sample_output": "even",
+          "code_hidden_input": "{'num': 7}",
+          "code_hidden_output": "odd"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"num\":4}",
+          "code_sample_output": "even",
+          "code_hidden_input": "{\"num\":7}",
+          "code_hidden_output": "odd"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"num\":4}",
+          "code_sample_output": "even",
+          "code_hidden_input": "{\"num\":7}",
+          "code_hidden_output": "odd"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 39,
+      "source": {
+        "file": "generate_new_questions.py",
+        "list": "typescript_questions",
+        "index": 2,
+        "language": "typescript"
+      },
+      "category": "Coding",
+      "difficulty": "Easy",
+      "description": "Solve this coding challenge in the selected language. Find the minimum value in an array of numbers. Input: - nums: An array of numbers For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Find the minimum value in an array of numbers. Input: - nums: An array of numbers",
+      "correct_answer": "",
+      "reference_solution": {
+        "typescript": "const result = Math.min(...nums);"
+      },
+      "hint": "Use Math.min with the spread operator.",
+      "existing_languages": [
+        "typescript"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "python",
+        "java"
+      ],
+      "review_notes": [
+        "Java variant uses the same data as a JSON input string; complex nested inputs may need starter parsing helpers before import."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'nums': [5, 2, 9, 1, 7]}",
+          "code_sample_output": "1",
+          "code_hidden_input": "{'nums': [100, 50, 75, 25]}",
+          "code_hidden_output": "25"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"nums\":[5,2,9,1,7]}",
+          "code_sample_output": "1",
+          "code_hidden_input": "{\"nums\":[100,50,75,25]}",
+          "code_hidden_output": "25"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"nums\":[5,2,9,1,7]}",
+          "code_sample_output": "1",
+          "code_hidden_input": "{\"nums\":[100,50,75,25]}",
+          "code_hidden_output": "25"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 40,
+      "source": {
+        "file": "generate_new_questions.py",
+        "list": "typescript_questions",
+        "index": 3,
+        "language": "typescript"
+      },
+      "category": "Coding",
+      "difficulty": "Easy",
+      "description": "Solve this coding challenge in the selected language. Reverse a string. Input: - s: A string For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Reverse a string. Input: - s: A string",
+      "correct_answer": "",
+      "reference_solution": {
+        "typescript": "const result = s.split('').reverse().join('');"
+      },
+      "hint": "Split the string into an array, reverse it, then join back.",
+      "existing_languages": [
+        "typescript"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "python",
+        "java"
+      ],
+      "review_notes": [
+        "Java variant uses the same data as a JSON input string; complex nested inputs may need starter parsing helpers before import."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'s': 'hello'}",
+          "code_sample_output": "olleh",
+          "code_hidden_input": "{'s': 'typescript'}",
+          "code_hidden_output": "tpircsepyt"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"s\":\"hello\"}",
+          "code_sample_output": "olleh",
+          "code_hidden_input": "{\"s\":\"typescript\"}",
+          "code_hidden_output": "tpircsepyt"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"s\":\"hello\"}",
+          "code_sample_output": "olleh",
+          "code_hidden_input": "{\"s\":\"typescript\"}",
+          "code_hidden_output": "tpircsepyt"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 41,
+      "source": {
+        "file": "generate_new_questions.py",
+        "list": "typescript_questions",
+        "index": 4,
+        "language": "typescript"
+      },
+      "category": "Coding",
+      "difficulty": "Moderate",
+      "description": "Solve this coding challenge in the selected language. Count the frequency of each character in a string. Return an object with characters as keys and counts as values. Input: - s: A string For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Count the frequency of each character in a string. Return an object with characters as keys and counts as values. Input: - s: A string",
+      "correct_answer": "",
+      "reference_solution": {
+        "typescript": "const result: Record<string, number> = {}; for (const c of s) { result[c] = (result[c] || 0) + 1; }"
+      },
+      "hint": "Loop through each character and increment its count in an object.",
+      "existing_languages": [
+        "typescript"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "python",
+        "java"
+      ],
+      "review_notes": [
+        "Java variant uses the same data as a JSON input string; complex nested inputs may need starter parsing helpers before import.",
+        "code_hidden_output: object output should be JSON-stringified in TypeScript and returned as JSON text in Java.",
+        "code_sample_output: object output should be JSON-stringified in TypeScript and returned as JSON text in Java."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'s': 'hello'}",
+          "code_sample_output": "{'h': 1, 'e': 1, 'l': 2, 'o': 1}",
+          "code_hidden_input": "{'s': 'aabbcc'}",
+          "code_hidden_output": "{'a': 2, 'b': 2, 'c': 2}"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"s\":\"hello\"}",
+          "code_sample_output": "{\"h\":1,\"e\":1,\"l\":2,\"o\":1}",
+          "code_hidden_input": "{\"s\":\"aabbcc\"}",
+          "code_hidden_output": "{\"a\":2,\"b\":2,\"c\":2}"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"s\":\"hello\"}",
+          "code_sample_output": "{\"h\":1,\"e\":1,\"l\":2,\"o\":1}",
+          "code_hidden_input": "{\"s\":\"aabbcc\"}",
+          "code_hidden_output": "{\"a\":2,\"b\":2,\"c\":2}"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 42,
+      "source": {
+        "file": "generate_new_questions.py",
+        "list": "typescript_questions",
+        "index": 5,
+        "language": "typescript"
+      },
+      "category": "Coding",
+      "difficulty": "Moderate",
+      "description": "Solve this coding challenge in the selected language. Find the sum of all odd numbers in an array. Input: - nums: An array of numbers For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Find the sum of all odd numbers in an array. Input: - nums: An array of numbers",
+      "correct_answer": "",
+      "reference_solution": {
+        "typescript": "const result = nums.filter((n: number) => n % 2 !== 0).reduce((sum: number, n: number) => sum + n, 0);"
+      },
+      "hint": "Filter odd numbers and use reduce to sum them.",
+      "existing_languages": [
+        "typescript"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "python",
+        "java"
+      ],
+      "review_notes": [
+        "Java variant uses the same data as a JSON input string; complex nested inputs may need starter parsing helpers before import."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'nums': [1, 2, 3, 4, 5]}",
+          "code_sample_output": "9",
+          "code_hidden_input": "{'nums': [10, 15, 20, 25, 30]}",
+          "code_hidden_output": "40"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"nums\":[1,2,3,4,5]}",
+          "code_sample_output": "9",
+          "code_hidden_input": "{\"nums\":[10,15,20,25,30]}",
+          "code_hidden_output": "40"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"nums\":[1,2,3,4,5]}",
+          "code_sample_output": "9",
+          "code_hidden_input": "{\"nums\":[10,15,20,25,30]}",
+          "code_hidden_output": "40"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 43,
+      "source": {
+        "file": "generate_new_questions.py",
+        "list": "typescript_questions",
+        "index": 6,
+        "language": "typescript"
+      },
+      "category": "Coding",
+      "difficulty": "Moderate",
+      "description": "Solve this coding challenge in the selected language. Check if a string is a palindrome (reads the same forwards and backwards, case-insensitive). Input: - s: A string For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Check if a string is a palindrome (reads the same forwards and backwards, case-insensitive). Input: - s: A string",
+      "correct_answer": "",
+      "reference_solution": {
+        "typescript": "const clean = s.toLowerCase(); const result = clean === clean.split('').reverse().join('');"
+      },
+      "hint": "Convert to lowercase, reverse it, and compare with the original.",
+      "existing_languages": [
+        "typescript"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "python",
+        "java"
+      ],
+      "review_notes": [
+        "Java variant uses the same data as a JSON input string; complex nested inputs may need starter parsing helpers before import."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'s': 'Racecar'}",
+          "code_sample_output": "True",
+          "code_hidden_input": "{'s': 'hello'}",
+          "code_hidden_output": "False"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"s\":\"Racecar\"}",
+          "code_sample_output": "true",
+          "code_hidden_input": "{\"s\":\"hello\"}",
+          "code_hidden_output": "false"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"s\":\"Racecar\"}",
+          "code_sample_output": "true",
+          "code_hidden_input": "{\"s\":\"hello\"}",
+          "code_hidden_output": "false"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 44,
+      "source": {
+        "file": "generate_new_questions.py",
+        "list": "typescript_questions",
+        "index": 7,
+        "language": "typescript"
+      },
+      "category": "Coding",
+      "difficulty": "Hard",
+      "description": "Solve this coding challenge in the selected language. Find the missing number in an array containing n distinct numbers from 0 to n. Input: - nums: An array of numbers For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Find the missing number in an array containing n distinct numbers from 0 to n. Input: - nums: An array of numbers",
+      "correct_answer": "",
+      "reference_solution": {
+        "typescript": "const n = nums.length; const expectedSum = (n * (n + 1)) / 2; const actualSum = nums.reduce((sum: number, num: number) => sum + num, 0); const result = expectedSum - actualSum;"
+      },
+      "hint": "Calculate the expected sum using the formula n*(n+1)/2 and subtract the actual sum.",
+      "existing_languages": [
+        "typescript"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "python",
+        "java"
+      ],
+      "review_notes": [
+        "Java variant uses the same data as a JSON input string; complex nested inputs may need starter parsing helpers before import."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'nums': [0, 1, 3, 4, 5]}",
+          "code_sample_output": "2",
+          "code_hidden_input": "{'nums': [0, 1, 2, 3, 5, 6, 7]}",
+          "code_hidden_output": "4"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"nums\":[0,1,3,4,5]}",
+          "code_sample_output": "2",
+          "code_hidden_input": "{\"nums\":[0,1,2,3,5,6,7]}",
+          "code_hidden_output": "4"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"nums\":[0,1,3,4,5]}",
+          "code_sample_output": "2",
+          "code_hidden_input": "{\"nums\":[0,1,2,3,5,6,7]}",
+          "code_hidden_output": "4"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 45,
+      "source": {
+        "file": "generate_new_questions.py",
+        "list": "java_questions",
+        "index": 1,
+        "language": "java"
+      },
+      "category": "Coding",
+      "difficulty": "Easy",
+      "description": "Solve this coding challenge in the selected language. Check if a number is positive, negative, or zero. Given n as JSON, return \"positive\", \"negative\", or \"zero\". Example: {\"n\": -5} → \"negative\" For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Check if a number is positive, negative, or zero. Given n as JSON, return \"positive\", \"negative\", or \"zero\". Example: {\"n\": -5} → \"negative\"",
+      "correct_answer": "",
+      "reference_solution": {
+        "java": "public static String solve(String input) {\n    String clean = input.replaceAll(\"[{}\\\"]\", \"\");\n    int n = Integer.parseInt(clean.split(\":\")[1].trim());\n    return n > 0 ? \"positive\" : n < 0 ? \"negative\" : \"zero\";\n}"
+      },
+      "hint": "Parse n and use conditional logic to determine the sign.",
+      "existing_languages": [
+        "java"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "python",
+        "typescript"
+      ],
+      "review_notes": [
+        "Python/TypeScript inputs were derived from the Java JSON input string."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'n': 10}",
+          "code_sample_output": "positive",
+          "code_hidden_input": "{'n': 0}",
+          "code_hidden_output": "zero"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"n\":10}",
+          "code_sample_output": "positive",
+          "code_hidden_input": "{\"n\":0}",
+          "code_hidden_output": "zero"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"n\":10}",
+          "code_sample_output": "positive",
+          "code_hidden_input": "{\"n\":0}",
+          "code_hidden_output": "zero"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 46,
+      "source": {
+        "file": "generate_new_questions.py",
+        "list": "java_questions",
+        "index": 2,
+        "language": "java"
+      },
+      "category": "Coding",
+      "difficulty": "Easy",
+      "description": "Solve this coding challenge in the selected language. Count the number of words in a sentence. Given s as JSON, return the word count. Example: {\"s\": \"hello world\"} → \"2\" For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Count the number of words in a sentence. Given s as JSON, return the word count. Example: {\"s\": \"hello world\"} → \"2\"",
+      "correct_answer": "",
+      "reference_solution": {
+        "java": "public static String solve(String input) {\n    String s = input.split(\":\")[1].trim().replaceAll(\"[}\\\"]\", \"\").trim();\n    if (s.isEmpty()) return \"0\";\n    return String.valueOf(s.split(\"\\\\s+\").length);\n}"
+      },
+      "hint": "Split the string on whitespace and count the resulting array length.",
+      "existing_languages": [
+        "java"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "python",
+        "typescript"
+      ],
+      "review_notes": [
+        "Python/TypeScript inputs were derived from the Java JSON input string."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'s': 'the quick brown fox'}",
+          "code_sample_output": "4",
+          "code_hidden_input": "{'s': 'Java programming language'}",
+          "code_hidden_output": "3"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"s\":\"the quick brown fox\"}",
+          "code_sample_output": "4",
+          "code_hidden_input": "{\"s\":\"Java programming language\"}",
+          "code_hidden_output": "3"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"s\":\"the quick brown fox\"}",
+          "code_sample_output": "4",
+          "code_hidden_input": "{\"s\":\"Java programming language\"}",
+          "code_hidden_output": "3"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 47,
+      "source": {
+        "file": "generate_new_questions.py",
+        "list": "java_questions",
+        "index": 3,
+        "language": "java"
+      },
+      "category": "Coding",
+      "difficulty": "Moderate",
+      "description": "Solve this coding challenge in the selected language. Find the sum of digits in a number. Given n as JSON, return the sum. Example: {\"n\": 123} → \"6\" For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Find the sum of digits in a number. Given n as JSON, return the sum. Example: {\"n\": 123} → \"6\"",
+      "correct_answer": "",
+      "reference_solution": {
+        "java": "public static String solve(String input) {\n    String clean = input.replaceAll(\"[{}\\\"]\", \"\");\n    int n = Integer.parseInt(clean.split(\":\")[1].trim());\n    int sum = 0;\n    n = Math.abs(n);\n    while (n > 0) {\n        sum += n % 10;\n        n /= 10;\n    }\n    return String.valueOf(sum);\n}"
+      },
+      "hint": "Extract each digit using modulo 10 and divide by 10 repeatedly.",
+      "existing_languages": [
+        "java"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "python",
+        "typescript"
+      ],
+      "review_notes": [
+        "Python/TypeScript inputs were derived from the Java JSON input string."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'n': 456}",
+          "code_sample_output": "15",
+          "code_hidden_input": "{'n': 789}",
+          "code_hidden_output": "24"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"n\":456}",
+          "code_sample_output": "15",
+          "code_hidden_input": "{\"n\":789}",
+          "code_hidden_output": "24"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"n\":456}",
+          "code_sample_output": "15",
+          "code_hidden_input": "{\"n\":789}",
+          "code_hidden_output": "24"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 48,
+      "source": {
+        "file": "generate_new_questions.py",
+        "list": "java_questions",
+        "index": 4,
+        "language": "java"
+      },
+      "category": "Coding",
+      "difficulty": "Moderate",
+      "description": "Solve this coding challenge in the selected language. Check if a number is a perfect square. Given n as JSON, return \"true\" or \"false\". Example: {\"n\": 16} → \"true\" For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Check if a number is a perfect square. Given n as JSON, return \"true\" or \"false\". Example: {\"n\": 16} → \"true\"",
+      "correct_answer": "",
+      "reference_solution": {
+        "java": "public static String solve(String input) {\n    String clean = input.replaceAll(\"[{}\\\"]\", \"\");\n    int n = Integer.parseInt(clean.split(\":\")[1].trim());\n    int sqrt = (int) Math.sqrt(n);\n    return String.valueOf(sqrt * sqrt == n);\n}"
+      },
+      "hint": "Take the square root, convert to integer, and check if squaring it gives the original number.",
+      "existing_languages": [
+        "java"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "python",
+        "typescript"
+      ],
+      "review_notes": [
+        "Python/TypeScript inputs were derived from the Java JSON input string."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'n': 25}",
+          "code_sample_output": "True",
+          "code_hidden_input": "{'n': 26}",
+          "code_hidden_output": "False"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"n\":25}",
+          "code_sample_output": "true",
+          "code_hidden_input": "{\"n\":26}",
+          "code_hidden_output": "false"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"n\":25}",
+          "code_sample_output": "true",
+          "code_hidden_input": "{\"n\":26}",
+          "code_hidden_output": "false"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 49,
+      "source": {
+        "file": "generate_new_questions.py",
+        "list": "java_questions",
+        "index": 5,
+        "language": "java"
+      },
+      "category": "Coding",
+      "difficulty": "Hard",
+      "description": "Solve this coding challenge in the selected language. Calculate the power of a number (x^y) without using Math.pow(). Given x and y as JSON, return the result. Example: {\"x\": 2, \"y\": 3} → \"8\" For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Calculate the power of a number (x^y) without using Math.pow(). Given x and y as JSON, return the result. Example: {\"x\": 2, \"y\": 3} → \"8\"",
+      "correct_answer": "",
+      "reference_solution": {
+        "java": "public static String solve(String input) {\n    String clean = input.replaceAll(\"[{}\\\"]\", \"\");\n    String[] parts = clean.split(\",\");\n    int x = 0, y = 0;\n    for (String p : parts) {\n        String[] kv = p.split(\":\");\n        String key = kv[0].trim();\n        int val = Integer.parseInt(kv[1].trim());\n        if (key.equals(\"x\")) x = val;\n        else if (key.equals(\"y\")) y = val;\n    }\n    long result = 1;\n    for (int i = 0; i < y; i++) result *= x;\n    return String.valueOf(result);\n}"
+      },
+      "hint": "Use a loop to multiply x by itself y times.",
+      "existing_languages": [
+        "java"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "python",
+        "typescript"
+      ],
+      "review_notes": [
+        "Python/TypeScript inputs were derived from the Java JSON input string."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'x': 3, 'y': 4}",
+          "code_sample_output": "81",
+          "code_hidden_input": "{'x': 5, 'y': 3}",
+          "code_hidden_output": "125"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"x\":3,\"y\":4}",
+          "code_sample_output": "81",
+          "code_hidden_input": "{\"x\":5,\"y\":3}",
+          "code_hidden_output": "125"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"x\":3,\"y\":4}",
+          "code_sample_output": "81",
+          "code_hidden_input": "{\"x\":5,\"y\":3}",
+          "code_hidden_output": "125"
+        }
+      ]
+    },
+    {
+      "artifact_question_number": 50,
+      "source": {
+        "file": "generate_new_questions.py",
+        "list": "java_questions",
+        "index": 6,
+        "language": "java"
+      },
+      "category": "Coding",
+      "difficulty": "Hard",
+      "description": "Solve this coding challenge in the selected language. Find the largest prime factor of a number. Given n as JSON, return the largest prime factor. Example: {\"n\": 15} → \"5\" For Python and TypeScript, set `result` to the answer. For Java, implement `public static String solve(String input)` and return the answer as a string.",
+      "source_description": "Find the largest prime factor of a number. Given n as JSON, return the largest prime factor. Example: {\"n\": 15} → \"5\"",
+      "correct_answer": "",
+      "reference_solution": {
+        "java": "public static String solve(String input) {\n    String clean = input.replaceAll(\"[{}\\\"]\", \"\");\n    long n = Long.parseLong(clean.split(\":\")[1].trim());\n    long largest = -1;\n    while (n % 2 == 0) {\n        largest = 2;\n        n /= 2;\n    }\n    for (long i = 3; i * i <= n; i += 2) {\n        while (n % i == 0) {\n            largest = i;\n            n /= i;\n        }\n    }\n    if (n > 2) largest = n;\n    return String.valueOf(largest);\n}"
+      },
+      "hint": "Divide by 2 repeatedly, then check odd numbers up to sqrt(n).",
+      "existing_languages": [
+        "java"
+      ],
+      "target_languages": [
+        "python",
+        "typescript",
+        "java"
+      ],
+      "missing_languages_from_source": [
+        "python",
+        "typescript"
+      ],
+      "review_notes": [
+        "Python/TypeScript inputs were derived from the Java JSON input string."
+      ],
+      "code_variants": [
+        {
+          "language": "python",
+          "starter_code": "# Set result to the required answer.\nresult = None",
+          "language_instruction": "For python, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{'n': 28}",
+          "code_sample_output": "7",
+          "code_hidden_input": "{'n': 100}",
+          "code_hidden_output": "5"
+        },
+        {
+          "language": "typescript",
+          "starter_code": "// Set result to the required answer.\nlet result: unknown;",
+          "language_instruction": "For typescript, use the injected input variables and set `result` to the answer.",
+          "code_sample_input": "{\"n\":28}",
+          "code_sample_output": "7",
+          "code_hidden_input": "{\"n\":100}",
+          "code_hidden_output": "5"
+        },
+        {
+          "language": "java",
+          "starter_code": "public static String solve(String input) {\n    // Parse input and return the answer as a String.\n    return \"\";\n}",
+          "language_instruction": "For Java, implement public static String solve(String input) and return the answer as a string.",
+          "code_sample_input": "{\"n\":28}",
+          "code_sample_output": "7",
+          "code_hidden_input": "{\"n\":100}",
+          "code_hidden_output": "5"
+        }
+      ]
+    }
+  ]
+}

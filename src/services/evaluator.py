@@ -350,7 +350,7 @@ Object.assign(globalThis, inputs);
 
 {player_code}
 
-console.log(typeof result === "object" ? JSON.stringify(result) : result);
+Promise.resolve(result).then((r) => console.log(typeof r === "object" || typeof r === "string" ? JSON.stringify(r) : r));
 """
     else:
         return player_code
